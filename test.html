@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIREBASE TEST</title></head>
+<body style="background:#000;color:#FFD700;font-family:monospace;text-align:center;padding:20px">
+<h2>FIREBASE TEST - V37</h2><div id="out" style="font-size:16px;line-height:1.8">Loading...</div>
+<button onclick="join()" style="padding:12px 24px;font-size:18px;margin-top:10px">JOIN ROOM</button>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var CFG={apiKey:'AIzaSyBjoL_qJdQQirT6GWo3mKcffF749WC9irE',authDomain:'cosmic-battle-royale.firebaseapp.com',projectId:'cosmic-battle-royale',storageBucket:'cosmic-battle-royale.firebasestorage.app',messagingSenderId:'79814471813',appId:'1:79814471813:web:ac3b47bec4906fc58b39ec'};
+function log(t){ document.getElementById('out').innerHTML=t; }
+try{
+  firebase.initializeApp(CFG);
+  var db=firebase.firestore();
+  log('1. CONFIG OK<br>2. FIREBASE CONNECT HO GAYA<br><br>Ab JOIN ROOM dabao');
+}catch(e){ log('FAIL: '+e.message); }
+function join(){
+  try{
+    var me='test_'+Math.floor(Math.random()*10000);
+    var ref=db.collection('rooms').doc('testRoom');
+    ref.set({players:firebase.firestore.FieldValue.arrayUnion(me),t:Date.now()},{merge:true}).then(function(){
+      log('3. ROOM ME JUD GAYE: '+me+'<br><br>Firebase kaam kar raha hai!<br>Ab game wali file me bhi chalega.');
+      ref.onSnapshot(function(s){ var d=s.data()||{}; log('LIVE Players: '+(d.players||[]).join(', ')); });
+    }).catch(function(e){ log('ROOM FAIL: '+e.message+'<br><br>Firestore Rules test mode me karo'); });
+  }catch(e){ log('JOIN FAIL: '+e.message); }
+}
+</script></body></html>
