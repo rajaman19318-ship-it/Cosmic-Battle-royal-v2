@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COSMIC FB TEST</title>
+<style>body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px}button{background:#1877F2;color:#fff;border:0;padding:15px 30px;font-size:20px;border-radius:10px} #log{background:#000;text-align:left;padding:12px;border-radius:10px;margin-top:15px;font-size:14px;white-space:pre-wrap;min-height:200px}</style></head>
+<body>
+<h2>COSMIC - FACEBOOK TEST</h2>
+<p>App ID: 1166556949052248</p>
+<button onclick="doLogin()">FACEBOOK LOGIN TEST</button>
+<div id="log">Log yahan aayega...
+</div>
+<script>
+function log(m){ document.getElementById('log').textContent += "\n" + m; }
+log("Page khul gaya...");
+window.fbAsyncInit = function(){
+  log("FB SDK load ho gaya");
+  try{
+    FB.init({appId:'1166556949052248', cookie:true, xfbml:false, version:'v18.0'});
+    log("FB.init OK");
+    FB.getLoginStatus(function(r){ log("Status: " + r.status); });
+  }catch(e){ log("FB.init ERROR: " + e.message); }
+};
+(function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(d.getElementById(id))return;js=d.createElement(s);js.id=id;js.src="https://connect.facebook.net/en_US/sdk.js";fjs.parentNode.insertBefore(js,fjs);}(document,'script','facebook-jssdk'));
+setTimeout(function(){ if(typeof FB==='undefined'){ log("ERROR: FB SDK load NAHI hua - internet / popup block / SDK block hai"); } }, 8000);
+function doLogin(){
+  log("Button dabaya...");
+  if(typeof FB==='undefined'){ log("ERROR: FB abhi tak load nahi hua, 5 sec ruk ke phir dabao"); alert("FB SDK load nahi hua"); return; }
+  FB.login(function(res){
+    log("FB.login jawab: " + JSON.stringify(res));
+    if(res.authResponse){ log("LOGIN SUCCESS! UserID: " + res.authResponse.userID); alert("LOGIN HO GAYA! UserID: " + res.authResponse.userID);
+      FB.api('/me',{fields:'name,email'},function(u){ log("Name: " + JSON.stringify(u)); });
+    } else { log("LOGIN CANCEL / FAIL - user ne allow nahi kiya ya Facebook ne roka"); alert("Login Fail / Cancel - neeche log me dekho"); }
+  },{scope:'public_profile,email'});
+}
+</script>
+</body></html>
